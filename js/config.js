@@ -5,5 +5,6 @@ window.SITE_CONFIG = {
   EMAIL: "psabater05@icloud.com",
   LINKEDIN: "https://www.linkedin.com/in/pablosabaterlp/",
   GITHUB: "https://github.com/pablosabaterlp",
-  RESUME: "assets/Pablo-Sabater-Resume.pdf"
+  RESUME_EE: "assets/Pablo-Sabater-EE-Resume.pdf",
+  RESUME_CS: "assets/Pablo-Sabater-CS-Resume.pdf"
 };

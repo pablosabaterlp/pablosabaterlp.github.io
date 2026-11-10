@@ -98,7 +98,7 @@
 
         <div class="hero-actions">
           <a class="btn btn--primary" href="#experience" data-i18n="hero.cta">View experience ↓</a>
-          <a class="btn btn--ghost" href="assets/Pablo-Sabater-Resume.pdf" data-link="resume" download>
+          <a class="btn btn--ghost" href="assets/Pablo-Sabater-EE-Resume.pdf" data-link="resumeEE" data-resume-open aria-haspopup="dialog" download>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span data-i18n="hero.resume">Résumé</span>
           </a>
@@ -112,6 +112,13 @@
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v11h-17zM4 7l8 6.5L20 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
           </a>
         </div>
+
+        <p class="print-only print-links">
+          <a href="mailto:psabater05@icloud.com" data-link="email" data-show="email">psabater05@icloud.com</a>
+          <a href="https://www.linkedin.com/in/pablosabaterlp/" data-link="linkedin" data-show="linkedin">linkedin.com/in/pablosabaterlp</a>
+          <a href="https://github.com/pablosabaterlp" data-link="github" data-show="github">github.com/pablosabaterlp</a>
+          <a href="https://pablosabaterlp.github.io/" data-link="site" data-show="site">pablosabaterlp.github.io</a>
+        </p>
       </div>
 
       <figure class="hero-photo">
@@ -202,7 +209,7 @@
             </figure>
           </div>
           <ul class="tags tags--small">
-            <li>KiCad</li><li>Python</li><li>ROS</li><li>Pandas</li><li>Azure AI</li><li>Oscilloscope</li>
+            <li>KiCad</li><li>Python</li><li>ROS</li><li>Custom AI Apps</li><li>Azure AI</li><li>Firmware Development</li>
           </ul>
         </article>
 
@@ -234,7 +241,36 @@
             </figure>
           </div>
           <ul class="tags tags--small">
-            <li>SolidWorks</li><li>Arduino</li><li>Python</li><li>GRBL</li><li>Matplotlib</li><li>PDMS</li>
+            <li>SolidWorks</li><li>Arduino</li><li>Python</li><li>Gantry</li><li>Matplotlib</li><li>Microfluidics</li>
+          </ul>
+        </article>
+
+        <article class="card exp-card">
+          <header class="exp-head">
+            <img class="exp-logo" src="assets/img/logo-santander.webp" width="160" height="160" loading="lazy" alt="Santander logo">
+            <div>
+              <h3 data-i18n="exp.sant.role">Cloud Architecture Engineering Intern</h3>
+              <p class="exp-company">Santander</p>
+              <p class="meta">05/2024 – 08/2024 · Santiago, Chile</p>
+            </div>
+          </header>
+          <ul class="bullets">
+            <li data-i18n="exp.sant.b1">Led a personal Azure AI sandbox proof-of-concept using Custom Vision and Face APIs to build a human-detection application for real-time workspace occupancy data; trained the model on <em class="metric">500+</em> images of the workspace.</li>
+            <li data-i18n="exp.sant.b2">Automated data collection with Azure Functions, containers, and database APIs, and analyzed the results in Power BI.</li>
+          </ul>
+          <div class="photo-strip photo-strip--2">
+            <figure class="shot shot--contain" tabindex="0">
+              <img src="assets/img/sant-occupancy.webp" width="920" height="620" loading="lazy" alt="Power BI floor map of the workspace with desks colored by detected occupancy" data-i18n-alt="img.sant-occupancy">
+              <figcaption data-i18n="img.sant-occupancy">Power BI floor map of the workspace with desks colored by detected occupancy</figcaption>
+            </figure>
+            <figure class="shot shot--contain" tabindex="0">
+              <img src="assets/img/sant-dataflow.webp" width="965" height="533" loading="lazy" alt="Data flow: camera images to Blob Storage, an Azure Function calling the Face and Custom Vision APIs, then Cosmos DB and Power BI" data-i18n-alt="img.sant-dataflow">
+              <figcaption data-i18n="img.sant-dataflow">Data flow: camera images to Blob Storage, an Azure Function calling the Face and Custom Vision APIs, then Cosmos DB and Power BI</figcaption>
+            </figure>
+          </div>
+          <p class="meta"><a href="https://github.com/pablosabaterlp/InternshipProjectSantander2024" target="_blank" rel="noopener">github.com/pablosabaterlp/InternshipProjectSantander2024</a></p>
+          <ul class="tags tags--small">
+            <li>Azure AI</li><li>Custom Vision</li><li>Face API</li><li>Azure Functions</li><li>Containers</li><li>Power BI</li>
           </ul>
         </article>
       </div>
@@ -243,17 +279,46 @@
     <!-- 03 -->
     <section class="section container" id="projects" aria-labelledby="projects-title">
       <p class="section-label"><span class="num">03</span> / <span data-i18n="nav.projects">Projects</span></p>
-      <h2 id="projects-title" data-i18n="prj.title">What I build on my own time</h2>
+      <h2 id="projects-title" data-i18n="prj.title">Projects</h2>
 
       <div class="prj-grid">
         <article class="card prj-card">
-          <figure class="shot shot--cover shot--contain" tabindex="0">
-            <img src="assets/img/gait-exploded.webp" width="1138" height="988" loading="lazy" alt="Exploded view: insole layers, sensor PCB, and Bluetooth link to the app" data-i18n-alt="img.gait-exploded">
-            <figcaption data-i18n="img.gait-exploded">Exploded view: insole layers, sensor PCB, and Bluetooth link to the app</figcaption>
+          <figure class="shot shot--cover" tabindex="0">
+            <img src="assets/img/bms-flex-27a.webp" width="1200" height="675" loading="lazy" alt="Left-side flex PCB for the 27A accumulator segment" data-i18n-alt="img.bms-flex-27a">
+            <figcaption data-i18n="img.bms-flex-27a">Left-side flex PCB for the 27A accumulator segment</figcaption>
           </figure>
           <div class="prj-body">
             <div class="prj-top">
               <span class="prj-id">PRJ / 01</span>
+              <span class="status status--active" data-i18n="prj.active">Active</span>
+            </div>
+            <h3 data-i18n="prj.bmsflex.title">BMS Flexes</h3>
+            <p class="prj-desc" data-i18n="prj.bmsflex.desc">A flexible PCB on both sides of each pack segment that handles voltage sensing, chip power, and temperature measurement for all <em class="metric">72</em> cells in the segment.</p>
+            <p class="meta">09/2026 – <span data-i18n="exp.present">present</span></p>
+            <ul class="tags tags--small">
+              <li>Flex PCB</li><li>High Voltage</li><li>Data Collection</li><li>Altium</li><li>Project Management</li>
+            </ul>
+            <button class="prj-toggle" type="button" aria-expanded="false" aria-controls="prj-1-more">
+              <span data-i18n="prj.more">Details</span> <span class="plus" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="prj-more" id="prj-1-more" inert>
+            <div class="prj-more-inner">
+              <ul class="bullets">
+                <li data-i18n="prj.bmsflex.b1">Leading the flex-PCB voltage and temperature sensing project and the custom BMS redesign, which improves cell balancing and adds an IC hot-swap mechanism that raises reliability by <em class="metric">~20%</em>.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="card prj-card">
+          <figure class="shot shot--cover" tabindex="0">
+            <img src="assets/img/gait-board.webp" width="1200" height="675" loading="lazy" alt="3D render of the main PCB: ESP32 module, USB-C charging port, power switch, and insole connectors" data-i18n-alt="img.gait-board">
+            <figcaption data-i18n="img.gait-board">3D render of the main PCB: ESP32 module, USB-C charging port, power switch, and insole connectors</figcaption>
+          </figure>
+          <div class="prj-body">
+            <div class="prj-top">
+              <span class="prj-id">PRJ / 02</span>
               <span class="status status--active" data-i18n="prj.active">Active</span>
             </div>
             <h3 data-i18n="prj.gait.title">Gait Keeper</h3>
@@ -262,11 +327,11 @@
             <ul class="tags tags--small">
               <li>Altium</li><li>Flex PCB</li><li>ESP32</li><li>IMU · I2C</li><li>USB-C</li>
             </ul>
-            <button class="prj-toggle" type="button" aria-expanded="false" aria-controls="prj-1-more">
+            <button class="prj-toggle" type="button" aria-expanded="false" aria-controls="prj-2-more">
               <span data-i18n="prj.more">Details</span> <span class="plus" aria-hidden="true"></span>
             </button>
           </div>
-          <div class="prj-more" id="prj-1-more" inert>
+          <div class="prj-more" id="prj-2-more" inert>
             <div class="prj-more-inner">
               <ul class="bullets">
                 <li data-i18n="prj.gait.b1">Wearable insole with a velostat / flex-PCB resistor array for real-time pressure mapping.</li>
@@ -276,12 +341,55 @@
               </ul>
               <div class="photo-strip photo-strip--2">
                 <figure class="shot shot--contain" tabindex="0">
+                  <img src="assets/img/gait-exploded.webp" width="1138" height="988" loading="lazy" alt="Exploded view: insole layers, sensor PCB, and Bluetooth link to the app" data-i18n-alt="img.gait-exploded">
+                  <figcaption data-i18n="img.gait-exploded">Exploded view: insole layers, sensor PCB, and Bluetooth link to the app</figcaption>
+                </figure>
+                <figure class="shot shot--contain" tabindex="0">
                   <img src="assets/img/gait-schematic.webp" width="1600" height="975" loading="lazy" alt="Power schematic: USB-C input, battery charger, buck-boost converter, and indicators" data-i18n-alt="img.gait-schematic">
                   <figcaption data-i18n="img.gait-schematic">Power schematic: USB-C input, battery charger, buck-boost converter, and indicators</figcaption>
                 </figure>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card prj-card">
+          <figure class="shot shot--cover" tabindex="0">
+            <img src="assets/img/hv-front.webp" width="1200" height="675" loading="lazy" alt="HV plate, front: contactors, precharge relay, fuse, and busbars" data-i18n-alt="img.hv-front">
+            <figcaption data-i18n="img.hv-front">HV plate, front: contactors, precharge relay, fuse, and busbars</figcaption>
+          </figure>
+          <div class="prj-body">
+            <div class="prj-top">
+              <span class="prj-id">PRJ / 03</span>
+              <span class="status status--shipped" data-i18n="prj.shipped">Shipped</span>
+            </div>
+            <h3 data-i18n="prj.hvplate.title">HV Plate</h3>
+            <p class="prj-desc" data-i18n="prj.hvplate.desc">A high-voltage PCB that meets competition rules for galvanic isolation, pack fusing, tractive-system precharge and discharge, and more.</p>
+            <p class="meta">05/2025 – 06/2026</p>
+            <ul class="tags tags--small">
+              <li>High Voltage</li><li>Altium</li><li>PCB Design</li><li>Bench Testing</li><li>Project Management</li><li>Soldering</li>
+            </ul>
+            <button class="prj-toggle" type="button" aria-expanded="false" aria-controls="prj-3-more">
+              <span data-i18n="prj.more">Details</span> <span class="plus" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="prj-more" id="prj-3-more" inert>
+            <div class="prj-more-inner">
+              <ul class="bullets">
+                <li data-i18n="prj.hvplate.b1">Lead for the high-voltage PCB, designed in Altium, that handles relay control and voltage monitoring.</li>
+                <li data-i18n="prj.hvplate.b2">Personally redesigned the battery precharge/discharge circuit from analog to digital control around the ADBMS2950B IC.</li>
+                <li data-i18n="prj.hvplate.b3">Managed the BOM and board bring-up, including reflow soldering and bench testing to verify isoSPI communication with the ADBMS2950B.</li>
+                <li data-i18n="prj.hvplate.b4">Tested precharge relay switching with a custom <em class="metric">300V</em> power supply, monitoring the transient on an oscilloscope.</li>
+                <li data-i18n="prj.hvplate.b5">Incorporated feedback from version 1 to improve component choices and sensing resolution in version 2.</li>
+              </ul>
+              <div class="photo-strip photo-strip--2">
                 <figure class="shot shot--contain" tabindex="0">
-                  <img src="assets/img/gait-topview.webp" width="705" height="1094" loading="lazy" alt="Top view: pressure zones, clip connectors, ESP32, IMU, and charging connector" data-i18n-alt="img.gait-topview">
-                  <figcaption data-i18n="img.gait-topview">Top view: pressure zones, clip connectors, ESP32, IMU, and charging connector</figcaption>
+                  <img src="assets/img/hv-schematic.webp" width="1600" height="1044" loading="lazy" alt="HV Plate 25A top-level schematic: power path, precharge, discharge, controls, and feedback" data-i18n-alt="img.hv-schematic">
+                  <figcaption data-i18n="img.hv-schematic">HV Plate 25A top-level schematic: power path, precharge, discharge, controls, and feedback</figcaption>
+                </figure>
+                <figure class="shot" tabindex="0">
+                  <img src="assets/img/hv-back.webp" width="900" height="675" loading="lazy" alt="HV plate, back" data-i18n-alt="img.hv-back">
+                  <figcaption data-i18n="img.hv-back">HV plate, back</figcaption>
                 </figure>
               </div>
             </div>
@@ -295,7 +403,7 @@
           </figure>
           <div class="prj-body">
             <div class="prj-top">
-              <span class="prj-id">PRJ / 02</span>
+              <span class="prj-id">PRJ / 04</span>
               <span class="status status--shipped" data-i18n="prj.shipped">Shipped</span>
             </div>
             <h3 data-i18n="prj.riscv.title">Single-cycle RISC-V CPU</h3>
@@ -304,11 +412,11 @@
             <ul class="tags tags--small">
               <li>SystemVerilog</li><li>Vivado</li><li>PYNQ FPGA</li><li>RISC-V</li>
             </ul>
-            <button class="prj-toggle" type="button" aria-expanded="false" aria-controls="prj-2-more">
+            <button class="prj-toggle" type="button" aria-expanded="false" aria-controls="prj-4-more">
               <span data-i18n="prj.more">Details</span> <span class="plus" aria-hidden="true"></span>
             </button>
           </div>
-          <div class="prj-more" id="prj-2-more" inert>
+          <div class="prj-more" id="prj-4-more" inert>
             <div class="prj-more-inner">
               <ul class="bullets">
                 <li data-i18n="prj.riscv.b1">Implemented the single-cycle RISC-V architecture in SystemVerilog in Vivado, with signed arithmetic, on a PYNQ FPGA board.</li>
@@ -324,6 +432,40 @@
             </div>
           </div>
         </article>
+
+        <article class="card prj-card">
+          <figure class="shot shot--cover" tabindex="0">
+            <img src="assets/img/fluid-density.webp" width="1003" height="564" loading="lazy" alt="Density view: particles over a color map of the fluid's density field" data-i18n-alt="img.fluid-density">
+            <figcaption data-i18n="img.fluid-density">Density view: particles over a color map of the fluid's density field</figcaption>
+          </figure>
+          <div class="prj-body">
+            <div class="prj-top">
+              <span class="prj-id">PRJ / 05</span>
+              <span class="status status--shipped" data-i18n="prj.shipped">Shipped</span>
+            </div>
+            <h3 data-i18n="prj.fluid.title">Python Fluid Simulation</h3>
+            <p class="prj-desc" data-i18n="prj.fluid.desc">A co-built, interactive particle fluid simulation in Python using smoothed-particle hydrodynamics (SPH).</p>
+            <p class="meta">01/2024 – 04/2024</p>
+            <ul class="tags tags--small">
+              <li>Python</li><li>Pygame</li><li>Pandas</li><li>SPH</li><li>LaTeX</li>
+            </ul>
+            <button class="prj-toggle" type="button" aria-expanded="false" aria-controls="prj-5-more">
+              <span data-i18n="prj.more">Details</span> <span class="plus" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="prj-more" id="prj-5-more" inert>
+            <div class="prj-more-inner">
+              <ul class="bullets">
+                <li data-i18n="prj.fluid.b1">Collaborated through GitHub on an interactive fluid simulation, using Pygame for the visuals and Pandas to calculate the hydrodynamics.</li>
+                <li data-i18n="prj.fluid.b2">Models gravity, collision, density, and pressure forces using vector mathematics.</li>
+                <li data-i18n="prj.fluid.b3">Implemented controls to spawn and move particles, toggle visibility, switch control modes, and more.</li>
+                <li data-i18n="prj.fluid.b4">Documented the procedure across multiple reports written in LaTeX.</li>
+              </ul>
+              <p class="meta prj-link"><a href="https://github.com/pablosabaterlp/EECE2140FinalProject" target="_blank" rel="noopener">github.com/pablosabaterlp/EECE2140FinalProject</a></p>
+            </div>
+          </div>
+        </article>
+
       </div>
     </section>
 
@@ -341,9 +483,13 @@
             <div class="stat"><span class="stat-num">600V</span><span class="stat-label" data-i18n="lead.stat3">Electronics Design</span></div>
           </div>
           <ul class="bullets">
-            <li data-i18n="lead.b1">Own the electrical design of the team's newest EV accumulator, including battery pack sizing based on MATLAB simulations of past competition data.</li>
-            <li data-i18n="lead.b2">Lead the flex-PCB voltage and temperature sensing project and the custom BMS redesign, improving cell balancing and IC reliability by <em class="metric">~20%</em>.</li>
-            <li data-i18n="lead.b3">Redesigned the battery precharge/discharge circuit from analog to digital control around the ADBMS2950B on the high-voltage PCB.</li>
+            <li data-i18n="lead.b1">Lead a <em class="metric">50+</em> person electrical team working in parallel with a <em class="metric">50+</em> person mechanical powertrain team, owning both organizational leadership and the engineering processes that keep a competitive FSAE program executing against a fixed competition deadline.</li>
+            <li data-i18n="lead.b2">Delivered <em class="metric">100%</em> of projects on schedule in the current design cycle by building and tracking project timelines, managing a <em class="metric">$5,000+</em> budget across <em class="metric">6+</em> projects, and hosting 2 weekly check-ins with project leads.</li>
+            <li data-i18n="lead.b3">Got <em class="metric">all 6</em> projects through design review and ordered on time for first bring-up by setting engineering standards across subteams for design review, version control, setup/analysis workflows and reliable bring-up.</li>
+            <li data-i18n="lead.b4">Own the electrical design of the team's newest EV accumulator, including battery pack sizing based on MATLAB simulations of past competition data.</li>
+            <li data-i18n="lead.b5">Presented the full electrical system and its design decisions to judges at Formula Hybrid + Electric (New Hampshire), helping earn <em class="metric">Top 3</em> finishes in both the Project Management and Design events despite unforeseen vehicle issues.</li>
+            <li data-i18n="lead.b6">Serve as one of <em class="metric">3</em> members responsible for battery pack maintenance at competition.</li>
+            <li data-i18n="lead.b7">Co-designed a rigorous 6-week SPARKD onboarding course and helped onboard <em class="metric">300+</em> new members; about <em class="metric">50</em> completed the course, and <em class="metric">27</em> are now joining powertrain on assigned project tasks.</li>
           </ul>
         </div>
         <div class="collage">
@@ -351,30 +497,14 @@
             <img src="assets/img/ner-car.webp" width="1200" height="800" loading="lazy" alt="Me in the Northeastern Electric Racing car" data-i18n-alt="img.ner-car">
             <figcaption data-i18n="img.ner-car">Me in the Northeastern Electric Racing car</figcaption>
           </figure>
-          <div class="slider" data-i18n-label="lead.photos" aria-label="Team photos" aria-roledescription="carousel">
-            <div class="slider-track">
-              <div class="slider-page">
-                <figure class="shot shot--square" tabindex="0">
-                  <img src="assets/img/ner-track.webp" width="800" height="800" loading="lazy" alt="The team working on the car at the track" data-i18n-alt="img.ner-track">
-                  <figcaption data-i18n="img.ner-track">The team working on the car at the track</figcaption>
-                </figure>
-                <figure class="shot shot--square" tabindex="0">
-                  <img src="assets/img/ner-flex-pcb.webp" width="800" height="800" loading="lazy" alt="Flex-PCB manufacturing for the accumulator's voltage and temperature sensing" data-i18n-alt="img.ner-flex-pcb">
-                  <figcaption data-i18n="img.ner-flex-pcb">Flex-PCB manufacturing for the accumulator's voltage and temperature sensing</figcaption>
-                </figure>
-              </div>
-              <div class="slider-page" inert>
-                <figure class="shot shot--square" tabindex="0">
-                  <img src="assets/img/ner-hv-front.webp" width="800" height="800" alt="High-voltage plate, front" data-i18n-alt="img.ner-hv-front">
-                  <figcaption data-i18n="img.ner-hv-front">High-voltage plate, front</figcaption>
-                </figure>
-                <figure class="shot shot--square" tabindex="0">
-                  <img src="assets/img/ner-hv-back.webp" width="800" height="800" alt="High-voltage plate, back" data-i18n-alt="img.ner-hv-back">
-                  <figcaption data-i18n="img.ner-hv-back">High-voltage plate, back</figcaption>
-                </figure>
-              </div>
-            </div>
-          </div>
+          <figure class="shot shot--square" tabindex="0">
+            <img src="assets/img/ner-track.webp" width="800" height="800" loading="lazy" alt="Traction test at FHE New Hampshire" data-i18n-alt="img.ner-track">
+            <figcaption data-i18n="img.ner-track">Traction test at FHE New Hampshire</figcaption>
+          </figure>
+          <figure class="shot shot--square" tabindex="0">
+            <img src="assets/img/ner-flex-pcb.webp" width="800" height="800" loading="lazy" alt="Flex for 25A" data-i18n-alt="img.ner-flex-pcb">
+            <figcaption data-i18n="img.ner-flex-pcb">Flex for 25A</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -478,6 +608,28 @@
       </div>
     </section>
   </main>
+
+  <!-- Résumé chooser: opened by the hero Résumé button (which falls back to the EE PDF without JS) -->
+  <dialog class="resume-dialog" id="resume-dialog" aria-labelledby="resume-dialog-title">
+    <div class="resume-dialog-head">
+      <h2 id="resume-dialog-title" data-i18n="resume.title">Which résumé?</h2>
+      <button type="button" class="resume-close" data-resume-close aria-label="Close" data-i18n-label="resume.close">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="resume-options">
+      <a class="resume-option" href="assets/Pablo-Sabater-EE-Resume.pdf" data-link="resumeEE" download>
+        <span class="resume-tag">EE</span>
+        <span class="resume-name" data-i18n="resume.ee">Electrical Engineering</span>
+        <span class="resume-meta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-i18n="resume.meta">PDF · 1 page</span></span>
+      </a>
+      <a class="resume-option" href="assets/Pablo-Sabater-CS-Resume.pdf" data-link="resumeCS" download>
+        <span class="resume-tag">CS</span>
+        <span class="resume-name" data-i18n="resume.cs">Computer Science</span>
+        <span class="resume-meta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-i18n="resume.meta">PDF · 1 page</span></span>
+      </a>
+    </div>
+  </dialog>
 
   <footer class="site-footer container">
     <p>© 2027 Pablo Sabater <span class="dot" aria-hidden="true"></span> <span data-i18n="footer.place">Cambridge, MA</span> <span class="dot" aria-hidden="true"></span> <span data-i18n="footer.built">Built using Claude Code</span></p>

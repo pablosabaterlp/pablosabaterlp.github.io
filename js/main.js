@@ -12,12 +12,14 @@
     site: config.SITE_URL,
     linkedin: config.LINKEDIN,
     github: config.GITHUB,
-    resume: config.RESUME
+    resumeEE: config.RESUME_EE,
+    resumeCS: config.RESUME_CS
   };
   var shown = {
     email: config.EMAIL,
     site: config.SITE_URL.replace(/^https?:\/\//, "").replace(/\/$/, ""),
-    linkedin: config.LINKEDIN.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")
+    linkedin: config.LINKEDIN.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""),
+    github: config.GITHUB.replace(/^https?:\/\//, "").replace(/\/$/, "")
   };
   document.querySelectorAll("[data-link]").forEach(function (el) {
     el.href = links[el.dataset.link];
@@ -163,28 +165,49 @@
     markQr(Math.round(track.scrollLeft / track.clientWidth));
   }, { passive: true });
 
-  /* ---------- Leadership photo slider: swap the two pages every few seconds ---------- */
-  var slider = document.querySelector(".slider");
-  if (slider) {
-    var slideTrack = slider.querySelector(".slider-track");
-    var pages = slider.querySelectorAll(".slider-page");
-    var paused = false;
-    function showPage(i) {
-      slideTrack.classList.toggle("is-shifted", i === 1);
-      pages.forEach(function (p, j) { p.inert = i !== j; });
-    }
-    var page = 0;
-    setInterval(function () {
-      if (paused || document.hidden) return;
-      page = 1 - page;
-      showPage(page);
-    }, 5000);
-    // Hold still while someone is looking at (or tabbed into) a photo, so captions can be read.
-    slider.addEventListener("mouseenter", function () { paused = true; });
-    slider.addEventListener("mouseleave", function () { paused = false; });
-    slider.addEventListener("focusin", function () { paused = true; });
-    slider.addEventListener("focusout", function () { paused = false; });
+  /* ---------- Résumé chooser (EE / CS) ---------- */
+  var resumeDialog = document.getElementById("resume-dialog");
+  if (resumeDialog && typeof resumeDialog.showModal === "function") {
+    document.querySelectorAll("[data-resume-open]").forEach(function (btn) {
+      btn.removeAttribute("download");
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        resumeDialog.showModal();
+      });
+    });
+    resumeDialog.querySelector("[data-resume-close]").addEventListener("click", function () { resumeDialog.close(); });
+    // A click on the dimmed backdrop lands on the <dialog> itself
+    resumeDialog.addEventListener("click", function (e) { if (e.target === resumeDialog) resumeDialog.close(); });
+    resumeDialog.querySelectorAll(".resume-option").forEach(function (a) {
+      a.addEventListener("click", function () { setTimeout(function () { resumeDialog.close(); }, 0); });
+    });
   }
+
+  /* ---------- Print / Save as PDF ----------
+     Chrome embeds WebP in a PDF as uncompressed PNG (~16 MB), so printing swaps in the
+     JPEG copies from assets/img/print/ (made by scripts/make_images.py) for a few-MB file. */
+  // The swap itself is CSS (`content: var(--print-src)` under @media print), so it also applies
+  // when a browser prints without firing beforeprint.
+  var printImgs = Array.prototype.slice.call(document.querySelectorAll("img")).map(function (img) {
+    var m = /^assets\/img\/([^/]+)\.webp$/.exec(img.getAttribute("src"));
+    if (!m) return null;
+    var print = "assets/img/print/" + m[1] + ".jpg";
+    // Absolute URL: a relative url() inside a custom property resolves against css/, not the page.
+    img.style.setProperty("--print-src", 'url("' + new URL(print, document.baseURI).href + '")');
+    return { img: img, print: print };
+  }).filter(Boolean);
+
+  // Ctrl+P happens on desktops: fetch the JPEGs after load so they're cached when printing starts.
+  if (window.matchMedia("(min-width: 860px) and (pointer: fine)").matches) {
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        printImgs.forEach(function (p) { new Image().src = p.print; });
+      }, 1500);
+    });
+  }
+  window.addEventListener("beforeprint", function () {
+    printImgs.forEach(function (p) { p.img.loading = "eager"; });
+  });
 
   /* ---------- Init ---------- */
   setLang(storedLang() || "en");

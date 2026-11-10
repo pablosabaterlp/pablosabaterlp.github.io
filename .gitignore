@@ -3,3 +3,6 @@ CLAUDE.md
 
 # Source photos (full size, with EXIF/GPS). The site uses the WebP copies in assets/img/.
 images/
+
+# Python bytecode from scripts/
+__pycache__/

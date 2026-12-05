@@ -33,7 +33,7 @@ IMAGES = {
     "anth-depositing":  ("Microfluidics Depositing Hardware - Anthology.jpg", 4 / 3, 900, 0.6),
     "gait-exploded":    ("GaitKeeper Exploded Drawing.jpg", None, 1200, 0.5),
     "gait-schematic":   ("GaitKeeper Schematic.png", None, 1600, 0.5),
-    "gait-board":       ("GaitKeeper.png", 16 / 9, 1200, 0.5),
+    "gait-board":       ("GaitKeeper3.png", 16 / 9, 1200, 0.5),
     "riscv-fpga":       ("FPGA Board Testing - RISCV.jpg", 16 / 9, 1200, 0.5),
     "riscv-datapath":   ("RISCV Datapath.png", None, 1200, 0.5),
     "fluid-density":    ("Density picture.png", 16 / 9, 1200, 0.5),
